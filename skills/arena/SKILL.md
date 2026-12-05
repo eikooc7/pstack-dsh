@@ -23,6 +23,10 @@ Spawn all N subagents in one message with `run_in_background: true`, each with t
 
 If a candidate produces no output, proceed with N-1 and note the dropout.
 
+## DSH delivery
+
+Background candidates settle through the parent's managed completion notice, so a candidate's artifact on disk is the only completion channel. Do not poll a job handle. Do not invoke `/poteto-mode` from a candidate. Treat `send_message` as optional, for a steer the brief cannot carry. Inspect the assigned directory after settlement: a candidate's "done" note is a claim, not evidence.
+
 ## Phase C: Cross-judge
 
 After all Phase B candidates complete, pick a judge from overlay `arena-cross-judge-pool` (a route whose family differs from the parent when the catalog has one). If the pool inherits, the judge inherits this conversation. Spawn one `pstack_spawn` `role: arena-cross-judge-pool`. Instruct no writes. It sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with the parent's reading in Phase D, not with the candidates themselves. Don't spawn the judge while candidates are still writing.
