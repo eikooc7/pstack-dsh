@@ -40,7 +40,7 @@ Targets official DeepSeek Harness **0.2.2-rc.5** (tag `dsh-v0.2.2-rc.5`, npm `@d
 
 23 个玩法（playbooks）和 23 条原则（principles）是 [poteto](https://x.com/poteto) 写的，出自 [official pstack](https://github.com/cursor/plugins/tree/main/pstack)。本仓库是 DeepSeek Harness 移植（[aa2246740/pstack-dsh](https://github.com/aa2246740/pstack-dsh)）。调用层用 [HARNESS.md](./HARNESS.md) 里的 DSH 工具名。玩法和原则不是本仓库写的。
 
-The 23 playbooks and 23 principles are [poteto](https://x.com/poteto)'s, from [official pstack](https://github.com/cursor/plugins/tree/main/pstack). This repository is the DeepSeek Harness port ([aa2246740/pstack-dsh](https://github.com/aa2246740/pstack-dsh)). Harness calls use DSH tools named in [HARNESS.md](./HARNESS.md). This port did not author those playbooks or principles.
+The 22 playbooks and 24 principles are [poteto](https://x.com/poteto)'s, from [official pstack](https://github.com/cursor/plugins/tree/main/pstack). This repository is the DeepSeek Harness port ([aa2246740/pstack-dsh](https://github.com/aa2246740/pstack-dsh)). Harness calls use DSH tools named in [HARNESS.md](./HARNESS.md). This port did not author those playbooks or principles.
 
 ## 本地目录 / Local checkout
 
@@ -105,13 +105,13 @@ New here? The [pstack guide](./docs/guide/README.md) walks through a first real 
 
 The other skills are situational. The mode skill uses them when a step needs them.
 
-## 上游 0.15 同步
+## 上游 0.15.51 同步
 
-技能内容同步至 `cursor/plugins` 的 pstack 0.15.0，提交 `71ed0d1076fec562c1b74ee353121a8d00f75382`。保留 DSH 工具和角色路由。
+技能内容同步至 `cursor/plugins` 的 pstack 0.15.51，提交 `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`。保留 DSH 工具和角色路由。新增 13 个技能：`/no-prose`、`/reframe`、`/sharpen`、`/statechart`、`/poteto-help`、`/correct`、`/ketchup`、`/ketchup-video`、`/in-your-own-words`、`/benchmark-checklist`、`/create-formal-verification-skill`、`/maintain-formal-verification-skill`，以及 `principle-explain-the-number`。
 
 设置页的「Poteto 0.15 推荐」仅供参考，不会替换用户已保存的模型或 effort。`how-critics` 不再显示或启动代理，旧配置仍可读写并保留。不包含 Cursor 专用的 make-bot-ui。
 
-The Poteto 0.15 recommendations are display-only. Existing model and effort assignments remain unchanged. The retired `how-critics` setting stays readable for compatibility but is hidden and never starts an agent. Cursor-only make-bot-ui is not included.
+The Poteto 0.15.51 recommendations are display-only. Existing model and effort assignments remain unchanged. The retired `how-critics` setting stays readable for compatibility but is hidden and never starts an agent. Cursor-only make-bot-ui is not included.
 
 ## 默认模型与 effort / Defaults
 

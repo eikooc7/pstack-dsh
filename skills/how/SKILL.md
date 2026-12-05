@@ -5,41 +5,16 @@ description: "Use for \"how does X work\", code walkthroughs before changing som
 
 # How
 
-Explore the codebase to answer "how does X work?" questions. Produce architectural explanations at the level of a senior engineer onboarding onto a subsystem, enough to build a working mental model without annotating the source code.
-
-## Step 1. Assess complexity
+Explore the codebase to answer "how does X work?" questions.
 
 If the scope is ambiguous, state your interpretation and explore. The user can redirect.
 
-- **Simple**, a single module, small utility, or narrow question such as "how does function X work". No explorers. One explainer explores and explains in a single pass. Go to Step 2b.
-- **Complex**, a subsystem spanning multiple files or services, a cross-cutting feature, or a full architectural overview. Spawn parallel explorers first, then hand off to the explainer. Go to Step 2a.
+## 1. Explain
 
-When in doubt, take the simple path.
+Spawn one `pstack_spawn` (`role: how-explainer`, `run_in_background: true`) that explores and explains in one pass. Instruct no writes in the prompt; a read-only posture, not a sandbox. Give it the user's question and this brief:
 
-## Step 2a. Explore, complex questions only
+> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
 
-Decompose the question into 2 to 4 exploration angles, each a distinct slice of the subsystem.
+## 2. Present
 
-Spawn all explorers in a single message with `pstack_spawn` (`role: how-explorer`, `run_in_background: true`). Follow [`../setup-pstack/references/spawn.md`](../setup-pstack/references/spawn.md). Do not send `model`. Overlay maps the route when setup wrote one, otherwise inherit this conversation. Instruct no writes in the prompt. Posture, not a sandbox.
-
-Each explorer gets the prompt in `references/explorer-prompt.md` with its angle filled in. Then go to Step 3.
-
-## Step 2b. Direct explain, simple questions
-
-Spawn a single `pstack_spawn` (`role: how-explainer`, `run_in_background: true`) that explores and explains in one pass. Do not send `model`. Overlay or inherit. Instruct no writes in the prompt.
-
-Build its prompt from `references/explainer-prompt.md` without the explorer-findings section. Go to Step 4.
-
-## Step 3. Synthesize, complex questions only
-
-Once all explorers return, spawn a single `pstack_spawn` (`role: how-explainer`) to synthesize their findings into one explanation. Do not send `model`. Overlay or inherit. Instruct no writes in the prompt.
-
-Build its prompt from `references/explainer-prompt.md` with every explorer's findings filled in.
-
-## Step 4. Present
-
-Present the explainer's output to the user. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
-
-## Output format
-
-The explanation uses the sections defined in `references/explainer-prompt.md`, dropping any that do not apply: Overview, Key Concepts, How It Works, Where Things Live, Gotchas.
+Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.

@@ -1,6 +1,6 @@
 ### Eval
 
-**You own the experiment design. Plan, blind, run, synthesize.**
+**You own the experiment design. Plan, blind, run, synthesize.** Scale the design to the change: skip full evals for mechanical fixes, and use only the controls that can change the merge decision.
 
 Non-negotiables for blinding:
 
@@ -10,7 +10,7 @@ Non-negotiables for blinding:
 - Sanitize directory and slug names. Use project-shaped names a user might pick.
 - Don't tell the candidate other candidates exist.
 - The judge can know it's judging but sees outputs by sanitized label only, never by model name.
-- Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each came from.
+- Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each output came from. For pairwise judging, swap A/B order across two passes (count order flips as ties) to cancel position bias, and check whether winners are simply longer (verbosity bias).
 
 Steps:
 
@@ -22,4 +22,4 @@ Steps:
 6. Verify the chain from transcripts, not self-report. Read candidate transcripts only at workspace-scoped paths supplied by the runtime or task. Do not assume an `agent-transcripts/` directory exists. Do not glob other users' `$DSH_HOME` or Cursor project dirs. Look at which files each candidate actually opened. Grade chain-following from those reads plus the shape of the code. If transcripts are unavailable, report that limit rather than infer reads from claims.
 7. Read every candidate output yourself end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
 
-**Reply:** variant under test, rubric, per-candidate notes, judge's verdict, your synthesis, and a recommendation for whether to promote the variant.
+**Reply:** variant under test, checks and rubric, per-candidate notes, judge's verdict (if run), blinded pairs (when prose or judgment matters), your synthesis, and a recommendation for whether to promote, trim, or reject the variant.

@@ -1,24 +1,25 @@
 {
   "name": "pstack-dsh",
   "description": "DeepSeek Harness port of official pstack. Playbooks and principles are poteto's; only the harness call layer is rewritten.",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "license": "MIT",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "files": [
-    "lib",
-    "src",
-    "skills",
+    "HARNESS.md",
+    "LICENSE",
+    "README.md",
+    "TEST-PLAN.md",
+    "UPGRADE-0.15.51.md",
     "agents",
     "cordis.patch.yml",
     "cordis.yml",
+    "docs",
     "dshx.yml",
-    "HARNESS.md",
-    "README.md",
-    "TEST-PLAN.md",
-    "LICENSE",
-    "docs"
+    "lib",
+    "skills",
+    "src"
   ],
   "exports": {
     ".": {
