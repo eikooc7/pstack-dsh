@@ -34,6 +34,6 @@ Every file present in both the base and 0.15.51 was merged three ways (port, bas
 
 - `tests/skills-static.spec.ts` owns the tree invariants, and each was mutation-tested (a broken skill name, and a stale HARNESS count, both fail it): every `skills/*/SKILL.md` parses, names are kebab-case and match their directory, names are unique, every relative markdown link resolves, `agents/` holds exactly the two briefs, and `HARNESS.md` / `README.md` state the counts the tree actually has.
 - `tests/static-call-sites.spec.ts` keeps the Cursor/Grok call-layer scan. Its one DSH-peer assertion now skips in a bare checkout instead of failing the file at import.
-- `node --test tests/{skills-static,static-call-sites,upgrade-skills,poteto-defaults,composition}.spec.ts`: 16 pass, 1 skipped, 0 fail.
+- `node --test tests/{skills-static,static-call-sites,upgrade-skills,poteto-defaults,composition}.spec.ts`: 17 pass, 1 skipped, 0 fail.
 - The remaining suites (`activation`, `catalog`, `settings-*`, `spawn`, `peer-range`, `overlay`) need the `@deepseek-ai/dsh-*` peer packages and were not run in this checkout.
 - This is a text port. It does not prove live skill behavior, model routing, or lower task cost.

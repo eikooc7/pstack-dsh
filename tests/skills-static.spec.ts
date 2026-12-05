@@ -69,6 +69,25 @@ describe('skill tree invariants', () => {
     assert.deepEqual(broken, [])
   })
 
+  it('resolves every backticked reference/playbook path against its skill root', async () => {
+    const dangling: string[] = []
+    for (const file of await walk(SKILLS)) {
+      if (!file.endsWith('.md')) continue
+      const rel = file.slice(SKILLS.length + 1).replaceAll('\\', '/')
+      const skillRoot = join(SKILLS, rel.split('/')[0]!)
+      const text = await readFile(file, 'utf8')
+      for (const match of text.matchAll(/`((?:references|playbooks|scripts)\/[^`\s<]+)`/g)) {
+        const target = join(skillRoot, match[1]!)
+        try {
+          await stat(target)
+        } catch {
+          dangling.push(`${rel}: ${match[1]}`)
+        }
+      }
+    }
+    assert.deepEqual(dangling, [])
+  })
+
   it('keeps agent briefs in agents/', async () => {
     const files = (await readdir(AGENTS)).filter(name => name.endsWith('.md')).sort()
     assert.deepEqual(files, ['comment-sicko.md', 'poteto-agent.md'])

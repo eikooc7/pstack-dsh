@@ -25,7 +25,7 @@ Open a todolist with one entry per phase before launching anything.
 
 ## Phase B: Fan out
 
-Spawn all N workers in one message with `pstack_spawn`, `role: swarm-workers`, `run_in_background: true`. Do not send `model`, `subagent_type`, or `environment`. Overlay or inherit. Follow [`../setup-pstack/references/spawn.md`](../setup-pstack/references/spawn.md). When a worker needs a separate tree, this parent creates the worktree and puts the path in the brief.
+Spawn all N workers in one message with `pstack_spawn`, `role: swarm-workers`, `run_in_background: true`. Overlay or inherit. Follow [`../setup-pstack/references/spawn.md`](../setup-pstack/references/spawn.md). When a worker needs a separate tree, this parent creates the worktree and puts the path in the brief.
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
 
